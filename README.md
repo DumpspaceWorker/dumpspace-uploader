@@ -71,4 +71,4 @@ bunx wrangler secret put GITHUB_TOKEN    # the bot token
 bunx wrangler secret put ACTION_SECRET   # the same random string
 ```
 
-**Dumpspace.** Add a repository variable `UPLOAD_BOT` with the bot's username to `Spuckwaffel/dumpspace`. That's how the checks know to credit the name from the pull request instead of the bot.
+**Dumpspace.** `Spuckwaffel/dumpspace`'s Game Check workflow sets `UPLOAD_BOT: DumpspaceWorker`. That's how the checks know to credit the name from the pull request instead of the bot, so change it there if the bot account ever changes.
