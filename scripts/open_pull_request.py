@@ -129,17 +129,6 @@ def delete_stored_files():
   response.raise_for_status()
 
 
-def check_uploader_name(name):
-  starboard = github_request("GET", "/repos/" + UPSTREAM_REPOSITORY + "/contents/Games/Starboard.json", headers={"Accept": "application/vnd.github.raw+json"})
-
-  for entry in starboard:
-    if entry["name"].lower() != name.lower():
-      continue
-
-    if entry.get("url") and not entry["url"].endswith("/" + BOT_LOGIN):
-      raise UploadError("The name " + name + " belongs to a GitHub uploader on Dumpspace. Pick another name.")
-
-
 def delete_finished_branches():
   branches = github_request("GET", "/repos/" + FORK_REPOSITORY + "/branches", params={"per_page": 100})
 
@@ -241,8 +230,6 @@ def main():
     return
 
   try:
-    check_uploader_name(manifest["uploader"])
-
     report_status("processing", "Checking the files and opening the pull request.")
 
     files_folder = tempfile.mkdtemp()
