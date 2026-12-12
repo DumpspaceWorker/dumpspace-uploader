@@ -1,0 +1,37 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "dumpspace-uploader",
+	"main": "src/index.js",
+	"compatibility_date": "2026-12-01",
+	"workers_dev": true,
+	"observability": {
+		"enabled": true
+	},
+	"kv_namespaces": [
+		{
+			"binding": "UPLOADS",
+			"id": "940725dba8b44471ab7e1f938c02ef09"
+		}
+	],
+	"ratelimits": [
+		{
+			"name": "UPLOAD_LIMITER",
+			"namespace_id": "2001",
+			"simple": {
+				"limit": 3,
+				"period": 60
+			}
+		},
+		{
+			"name": "REQUEST_LIMITER",
+			"namespace_id": "2002",
+			"simple": {
+				"limit": 60,
+				"period": 60
+			}
+		}
+	],
+	"vars": {
+		"UPLOADER_REPOSITORY": "DumpspaceWorker/dumpspace-uploader"
+	}
+}
