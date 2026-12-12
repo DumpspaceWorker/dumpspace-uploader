@@ -157,13 +157,21 @@ def delete_finished_branches():
       print("Deleted finished branch " + branch["name"])
 
 
+GIT_ENVIRONMENT = {
+  **os.environ,
+  "GIT_CONFIG_COUNT": "1",
+  "GIT_CONFIG_KEY_0": "credential.helper",
+  "GIT_CONFIG_VALUE_0": "!f() { echo username=\"$BOT_LOGIN\"; echo password=\"$BOT_TOKEN\"; }; f",
+}
+
+
 def git(*arguments, cwd):
-  subprocess.run(["git", *arguments], cwd=cwd, check=True)
+  subprocess.run(["git", *arguments], cwd=cwd, env=GIT_ENVIRONMENT, check=True)
 
 
 def push_branch(manifest, files_folder, branch):
   platform_folder = "Games/" + manifest["engine"] + "/" + manifest["game"] + "/" + manifest["platform"]
-  fork_url = "https://" + BOT_LOGIN + ":" + BOT_TOKEN + "@github.com/" + FORK_REPOSITORY + ".git"
+  fork_url = "https://github.com/" + FORK_REPOSITORY + ".git"
   clone_folder = tempfile.mkdtemp()
 
   git("clone", "--depth", "1", "--filter=blob:none", "--sparse", fork_url, clone_folder, cwd=files_folder)
